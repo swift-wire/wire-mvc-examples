@@ -41,9 +41,9 @@ let package = Package(
         // The `@RawRoute` streaming route touches the proposal's raw HTTP primitives directly
         // (`HTTPResponseSender`, `HTTPResponse`, `HTTPFields`, `UniqueArray`) — inherent to a raw
         // handler. Still framework-free: these are the proposal's HTTP types, not Hummingbird/Vapor.
-        .package(url: "https://github.com/apple/swift-http-api-proposal.git", .upToNextMinor(from: "0.2.0")),
+        .package(url: "https://github.com/apple/swift-http-api-proposal.git", .upToNextMinor(from: "0.3.1")),
         .package(url: "https://github.com/apple/swift-http-types.git", from: "1.6.0"),
-        .package(url: "https://github.com/apple/swift-collections.git", from: "1.6.0"),
+        .package(url: "https://github.com/apple/swift-collections.git", from: "1.7.6"),
         // The job worker is a `ServiceLifecycle.Service`, collated into the graph's services by
         // `@BackgroundService`. It arrives transitively through WireMVC, but `MemberImportVisibility`
         // means a module that *names* `Service` must depend on it directly.

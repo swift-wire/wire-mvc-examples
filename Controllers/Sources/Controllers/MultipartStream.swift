@@ -213,7 +213,7 @@ where Reader.ReadElement == UInt8, Reader.FinalElement == HTTPFields? {
             readerEnded = try await reader.read { buffer, finalElement in
                 var index = buffer.startIndex
                 while index != buffer.endIndex {
-                    try parser.consume(buffer.nextSpan(after: &index, maximumCount: .max)) {
+                    try parser.consume(buffer.nextSpan(after: &index, maxCount: .max)) {
                         events.append($0)
                     }
                 }
