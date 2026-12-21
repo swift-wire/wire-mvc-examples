@@ -21,7 +21,7 @@ jobs:
         package: [Controllers, HTMLForm, YAMLConfig, OpenAPISpec, HummingbirdExample, VaporExample, SwiftHttpServerExample]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: swift-wire/setup-swift@v1
       - name: Build
         working-directory: ${{ matrix.package }}
@@ -48,7 +48,7 @@ jobs:
         example: [HummingbirdExample, VaporExample, SwiftHttpServerExample]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: swift-wire/setup-swift@v1
       - name: Run integration test (real datastore via swift-local-containers)
         # Docker is preinstalled on the ubuntu runner; swift-local-containers pulls the image
@@ -64,7 +64,7 @@ jobs:
         package: [Controllers, HTMLForm, YAMLConfig, OpenAPISpec, HummingbirdExample, VaporExample, SwiftHttpServerExample]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: swift-wire/setup-swift@v1
       - name: Run swift-format
         # From the 6.4 toolchain so it parses the proposal's ~Copyable / consuming sending syntax.
@@ -85,7 +85,7 @@ jobs:
         package: [Controllers, HTMLForm, YAMLConfig, OpenAPISpec, HummingbirdExample, VaporExample, SwiftHttpServerExample]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install SwiftLint
         # The prebuilt Linux binary needs the GLIBC on ubuntu-24.04+.
         run: |
@@ -112,11 +112,11 @@ jobs:
     # toolchain it was built for, so these two literals move together — and together with
     # `.swift-version`, since the cross-compile should check the toolchain the package is developed on.
     container:
-      image: swift:6.4.1-noble
+      image: swift:6.4.4-noble
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install Static Linux SDK
-        run: swift sdk install https://download.swift.org/swift-6.4.1-release/static-sdk/swift-6.4.1-RELEASE/swift-6.4.1-RELEASE_static-linux-0.1.0.artifactbundle.tar.gz --checksum cef5592d7430ed3c5ae1ddda479849c6f5252bd94a5723db1559f984caf38a7c
+        run: swift sdk install https://download.swift.org/swift-6.4.4-release/static-sdk/swift-6.4.4-RELEASE/swift-6.4.4-RELEASE_static-linux-0.1.0.artifactbundle.tar.gz --checksum 3360d7f1266fa76c74dd5ab91faab000486d536b3fcebea7166e36580c398e2c
       - name: Cross-compile for ARM64 Linux
         working-directory: ${{ matrix.package }}
         run: swift build -c release --swift-sdk aarch64-swift-linux-musl
@@ -125,7 +125,7 @@ jobs:
     name: Coverage / Swift (pinned)
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: swift-wire/setup-swift@v1
       - name: Run tests with coverage
         # `Controllers` is the one package with a unit suite that needs no datastore; the runtime
@@ -153,14 +153,14 @@ jobs:
             -ignore-filename-regex=".build|Tests" \
             > coverage.lcov
       - name: Upload coverage
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         with:
           files: Controllers/coverage.lcov
           fail_ci_if_error: true
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
       - name: Upload test results
-        uses: codecov/codecov-action@v6
+        uses: codecov/codecov-action@v7
         if: always()
         with:
           files: Controllers/test-results.xml
@@ -173,7 +173,7 @@ jobs:
     name: Licence headers
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       # Pure git and shell, so this gate needs no toolchain and answers in seconds. It is a
       # separate job rather than a step on an existing one because a missing header is not a
       # build error: nothing else in the toolchain looks, so without this the omission is silent.
